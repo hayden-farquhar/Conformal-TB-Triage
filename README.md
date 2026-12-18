@@ -1,5 +1,18 @@
 # Conformal TB Triage
 
+> **Notice (18 December 2026): this project is closed and several statements below are superseded.**
+> The manuscript this code accompanied was not accepted for publication and will not be resubmitted. A later review found that some claims in this README and in the shipped outputs are not supported by the data:
+>
+> - The coverage failure of the registered design (46.5% marginal coverage, 34.8% empty sets on TBX11K) was attributed to in-sample calibration alone. A valid calibration split at the same site still gives 50.5% to 67.1% marginal coverage, so dataset shift is the larger cause. See `outputs/tables/lodo_simulation.csv`, where marginal coverage on each held-out dataset is 0.33 to 0.52.
+> - The held-out result (91.4% marginal coverage) calibrates and tests on random parts of TBX11K, so it holds by construction and says nothing about other sites.
+> - The figures 94.1% / 47.5% / 14.7% in the method note below are not reproducible from the shipped predictions. The reproducible in-sample figures are 86.6% TB-class coverage, 46.5% marginal coverage and 34.8% empty sets.
+> - The WHO target is misquoted below as specificity of at least 70%. WHO gives 60% as the minimum for a high-sensitivity test in a two-step algorithm. Do not rely on any statement here about meeting or missing a WHO profile.
+> - The DINOv2 "contamination control" is not informative: split-conformal coverage holds for any score function under exchangeability.
+> - The external dataset is Kiran S, Jabeen I, Dataset of Tuberculosis Chest X-rays Images, Mendeley Data, https://doi.org/10.17632/8j2g3csprk. Earlier versions of this README, including the one archived with v2.0.2, linked a different dataset.
+> - `scripts/07_exploratory_analyses.py` still calibrates on the probe-training split, so the adaptive-conformal, cost-sensitive and non-TB false-positive tables it writes are in-sample results.
+>
+> The full outcome statement is on the OSF project: https://doi.org/10.17605/OSF.IO/KBAMC. The code and outputs are left as released (v2.0.2) for the record. Nothing here supports a deployment claim.
+
 Code repository for: *Valid and recalibratable conformal prediction sets on frozen foundation-model embeddings for tuberculosis chest radiograph triage: a correction and evaluation study*
 
 Hayden Farquhar MBBS MPHTM
@@ -58,7 +71,7 @@ An interactive [Streamlit demo](app/) is included.
 | TBX11K | Primary test | 11,701 | [Kaggle](https://www.kaggle.com/datasets/usmanshams/tbx-11) | Free (Kaggle account) | CC-BY |
 | Shenzhen (NLM) | Calibration | 662 | [NLM](https://lhncbc.nlm.nih.gov/LHC-downloads/dataset.html) | Free | Public domain |
 | Montgomery (NLM) | Calibration | 138 | [NLM](https://lhncbc.nlm.nih.gov/LHC-downloads/dataset.html) | Free | Public domain |
-| Mendeley Pakistan | External validation | 3,008 | [Mendeley](https://data.mendeley.com/datasets/jctsfj2sfn/1) | Free (Mendeley account) | CC-BY 4.0 |
+| Mendeley Pakistan | External validation | 3,008 | [Mendeley](https://doi.org/10.17632/8j2g3csprk) | Free (Mendeley account) | CC-BY 4.0 |
 | CheXpert v1.0 | Non-TB distractor | 5,000 | [Kaggle](https://www.kaggle.com/datasets/ashery/chexpert) | Free (Kaggle account) | Stanford Research License |
 
 Raw images are not redistributed. See [`data/raw/README.md`](data/raw/README.md) for download instructions.

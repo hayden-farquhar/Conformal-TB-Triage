@@ -28,7 +28,7 @@ and licensing constraints. Follow the instructions below to obtain each dataset.
 
 ### Mendeley Pakistan TB (external validation)
 - **Source:** Mendeley Data
-- **URL:** https://data.mendeley.com/datasets/jctsfj2sfn/1
+- **URL:** https://doi.org/10.17632/8j2g3csprk
 - **Access:** Free (Mendeley account required)
 - **License:** CC-BY 4.0
 - **Approx. size:** 3,008 images
